@@ -161,7 +161,15 @@ mod async_impl {
             let fskit::VfsEntry::File(meta) = entry else {
                 return Err(VfsError::from(VfsErrorKind::Other("not a file".into())));
             };
-            let range = self.inner.pbo_file.entry_data_range_by_index(meta.entry_index);
+            let range =
+                self.inner.pbo_file.entry_data_range_by_index(meta.entry_index).ok_or_else(
+                    || {
+                        VfsError::from(VfsErrorKind::Other(format!(
+                            "entry index {} is not in this PBO",
+                            meta.entry_index
+                        )))
+                    },
+                )?;
             let data = self.inner.prime_file(range).await?;
             Ok(Box::new(AsyncCursor::new(data.0.as_ref().to_vec())))
         }
@@ -244,29 +252,33 @@ mod async_impl {
 
 /// Parse a PBO file's headers incrementally by reading 64k chunks via
 /// [`AsyncReadAt`], then return an [`AsyncPboVfs`] that reads file data
-/// on-demand.
+/// on-demand. `handle` returns fewer bytes than asked for at the end of the
+/// file.
 pub async fn parse_pbo_file<T>(handle: T) -> Result<AsyncPboVfs<T>, PboError>
 where
     T: AsyncReadAt + Clone + Send + Sync + Debug + 'static,
 {
-    let mut parser = PboParser::new();
-
     const CHUNK_SIZE: usize = 1024 * 64;
+
+    let mut parser = PboParser::new();
     let mut offset: usize = 0;
+    let mut chunk_size = CHUNK_SIZE;
 
     loop {
-        let read_range = offset..(offset + CHUNK_SIZE);
+        let read_range = offset..(offset + chunk_size);
         let read_handle = handle.clone();
         let data = read_handle
             .read_at(read_range)
             .await
             .map_err(|e| PboError::IoError(std::io::Error::other(e.to_string())))?;
+        let data = data.as_ref();
+        let at_end = data.len() < chunk_size;
 
-        let mut input = Stream::new(data.as_ref());
+        let mut input = Stream::new(data);
         let start = input.checkpoint();
 
-        match parser.parse(&mut input) {
-            Ok(ParserStateMachine::Done(pbo_file)) => {
+        match parser.parse(&mut input)? {
+            ParserStateMachine::Done(pbo_file) => {
                 debug!("PBO header parsing complete");
 
                 let prefix = pbo_file
@@ -285,7 +297,7 @@ where
                     tree: Arc::new(tree),
                 });
             }
-            Ok(ParserStateMachine::Skip { count, parser: next_parser }) => {
+            ParserStateMachine::Skip { count, parser: next_parser } => {
                 let consumed = input.checkpoint().offset_from(&start);
                 debug!(
                     "Skipping {count:#X} bytes (offset advancing from {:#X} to {:#X})",
@@ -293,18 +305,23 @@ where
                     offset + consumed + count
                 );
                 offset += consumed + count;
+                chunk_size = CHUNK_SIZE;
                 parser = next_parser;
             }
-            Ok(ParserStateMachine::Continue(next_parser)) => {
+            ParserStateMachine::Continue(next_parser) => {
+                if at_end {
+                    return Err(PboError::Truncated {
+                        section: next_parser.section(),
+                        offset: next_parser.bytes_parsed(),
+                        len: offset + data.len(),
+                    });
+                }
+
+                // A header item longer than the chunk: read more at once.
                 let consumed = input.checkpoint().offset_from(&start);
+                chunk_size = if consumed == 0 { chunk_size * 2 } else { CHUNK_SIZE };
                 offset += consumed;
                 parser = next_parser;
-            }
-            Ok(ParserStateMachine::Loop(_)) => {
-                unreachable!("Loop state should not be returned from parse()");
-            }
-            Err(e) => {
-                panic!("error reading PBO file: {e:?}");
             }
         }
     }

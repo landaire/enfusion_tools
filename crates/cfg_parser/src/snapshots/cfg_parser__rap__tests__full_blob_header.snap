@@ -1,0 +1,9 @@
+---
+source: crates/cfg_parser/src/rap.rs
+expression: binary.header
+---
+RapHeader {
+    reserved: 0,
+    eight: 8,
+    enum_offset: 161,
+}

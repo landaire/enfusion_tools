@@ -35,7 +35,7 @@ fn parse_ai_pbo() {
     assert!(pbo.entries[0].data_size > 0, "config.bin should have non-zero size");
 
     // Verify the data starts with the raP magic (\0raP)
-    let config_data = pbo.entry_data(&data, 0);
+    let config_data = pbo.entry_data(&data, 0).unwrap();
     assert_eq!(&config_data[..4], b"\0raP");
 
     // Verify SHA-1 checksum is present
@@ -59,7 +59,7 @@ fn parse_ai_bliss_pbo() {
     assert_eq!(pbo.entries[0].filename, "config.bin");
 
     // Data starts with raP magic
-    let config_data = pbo.entry_data(&data, 0);
+    let config_data = pbo.entry_data(&data, 0).unwrap();
     assert_eq!(&config_data[..4], b"\0raP");
 
     assert!(pbo.checksum.is_some());
@@ -95,7 +95,7 @@ fn parse_anims_cfg_pbo_multi_file() {
     // Verify data ranges don't overlap and are contiguous
     let mut offset = pbo.data_range.start;
     for (i, entry) in pbo.entries.iter().enumerate() {
-        let range = pbo.entry_data_range_by_index(i);
+        let range = pbo.entry_data_range_by_index(i).unwrap();
         assert_eq!(range.start, offset);
         assert_eq!(range.len(), entry.data_size as usize);
         offset = range.end;

@@ -71,8 +71,7 @@ struct ArcSliceReader<T> {
 impl<T: AsRef<[u8]>> ArcSliceReader<T> {
     fn remaining(&self) -> &[u8] {
         let all: &[u8] = (*self.source).as_ref();
-        let slice = &all[self.range.clone()];
-        &slice[self.pos..]
+        all.get(self.range.clone()).and_then(|slice| slice.get(self.pos..)).unwrap_or(&[])
     }
 }
 
@@ -114,12 +113,22 @@ pub struct PboOpener<T> {
 }
 
 impl<T> PboOpener<T> {
-    fn data_range(&self, meta: &PboFileMeta) -> Range<usize> {
-        self.pbo.entry_data_range_by_index(meta.entry_index)
+    fn data_range(&self, meta: &PboFileMeta) -> VfsResult<Range<usize>> {
+        self.pbo.entry_data_range_by_index(meta.entry_index).ok_or_else(|| {
+            vfs::error::VfsErrorKind::Other(format!(
+                "entry index {} is not in this PBO",
+                meta.entry_index
+            ))
+            .into()
+        })
     }
 
-    fn make_reader(&self, meta: &PboFileMeta) -> ArcSliceReader<T> {
-        ArcSliceReader { source: Arc::clone(&self.source), range: self.data_range(meta), pos: 0 }
+    fn make_reader(&self, meta: &PboFileMeta) -> VfsResult<ArcSliceReader<T>> {
+        Ok(ArcSliceReader {
+            source: Arc::clone(&self.source),
+            range: self.data_range(meta)?,
+            pos: 0,
+        })
     }
 }
 
@@ -128,7 +137,7 @@ where
     T: AsRef<[u8]> + Debug + Send + Sync + 'static,
 {
     fn open(&self, meta: &PboFileMeta) -> vfs::VfsResult<Box<dyn vfs::SeekAndRead + Send>> {
-        Ok(Box::new(self.make_reader(meta)))
+        Ok(Box::new(self.make_reader(meta)?))
     }
 }
 
@@ -167,7 +176,7 @@ const _: () = {
             &self,
             meta: &PboFileMeta,
         ) -> vfs::VfsResult<Box<dyn vfs::async_vfs::SeekAndRead + Send + Unpin>> {
-            Ok(Box::new(AsyncSliceReader(self.make_reader(meta))))
+            Ok(Box::new(AsyncSliceReader(self.make_reader(meta)?)))
         }
     }
 };

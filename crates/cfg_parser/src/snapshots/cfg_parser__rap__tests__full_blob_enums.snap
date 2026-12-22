@@ -1,0 +1,14 @@
+---
+source: crates/cfg_parser/src/rap.rs
+expression: binary.enums
+---
+[
+    RapEnum {
+        name: "destructengine",
+        value: 2,
+    },
+    RapEnum {
+        name: "destructtree",
+        value: 3,
+    },
+]

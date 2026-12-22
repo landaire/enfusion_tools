@@ -1,0 +1,206 @@
+---
+source: crates/cfg_parser/src/rap.rs
+expression: report
+---
+  0: invalid magic: expected \0raP header
+  1: invalid magic: expected \0raP header
+  2: invalid magic: expected \0raP header
+  3: invalid magic: expected \0raP header
+  4: header at offset 0x4 is cut off by the end of the data at 0x4
+  5: header at offset 0x4 is cut off by the end of the data at 0x5
+  6: header at offset 0x4 is cut off by the end of the data at 0x6
+  7: header at offset 0x4 is cut off by the end of the data at 0x7
+  8: header at offset 0x8 is cut off by the end of the data at 0x8
+  9: header at offset 0x8 is cut off by the end of the data at 0x9
+ 10: header at offset 0x8 is cut off by the end of the data at 0xa
+ 11: header at offset 0x8 is cut off by the end of the data at 0xb
+ 12: header at offset 0xc is cut off by the end of the data at 0xc
+ 13: header at offset 0xc is cut off by the end of the data at 0xd
+ 14: header at offset 0xc is cut off by the end of the data at 0xe
+ 15: header at offset 0xc is cut off by the end of the data at 0xf
+ 16: class parent at offset 0x10 is cut off by the end of the data at 0x10
+ 17: class entry count at offset 0x11 is cut off by the end of the data at 0x11
+ 18: entry type at offset 0x12 is cut off by the end of the data at 0x12
+ 19: class name at offset 0x13 is cut off by the end of the data at 0x13
+ 20: class name at offset 0x13 is cut off by the end of the data at 0x14
+ 21: class name at offset 0x13 is cut off by the end of the data at 0x15
+ 22: class name at offset 0x13 is cut off by the end of the data at 0x16
+ 23: class name at offset 0x13 is cut off by the end of the data at 0x17
+ 24: class name at offset 0x13 is cut off by the end of the data at 0x18
+ 25: class name at offset 0x13 is cut off by the end of the data at 0x19
+ 26: class name at offset 0x13 is cut off by the end of the data at 0x1a
+ 27: class name at offset 0x13 is cut off by the end of the data at 0x1b
+ 28: class body offset at offset 0x1c is cut off by the end of the data at 0x1c
+ 29: class body offset at offset 0x1c is cut off by the end of the data at 0x1d
+ 30: class body offset at offset 0x1c is cut off by the end of the data at 0x1e
+ 31: class body offset at offset 0x1c is cut off by the end of the data at 0x1f
+ 32: class parent at offset 0x26 is cut off by the end of the data at 0x20
+ 33: class parent at offset 0x26 is cut off by the end of the data at 0x21
+ 34: class parent at offset 0x26 is cut off by the end of the data at 0x22
+ 35: class parent at offset 0x26 is cut off by the end of the data at 0x23
+ 36: class parent at offset 0x26 is cut off by the end of the data at 0x24
+ 37: class parent at offset 0x26 is cut off by the end of the data at 0x25
+ 38: class parent at offset 0x26 is cut off by the end of the data at 0x26
+ 39: class parent at offset 0x26 is cut off by the end of the data at 0x27
+ 40: class parent at offset 0x26 is cut off by the end of the data at 0x28
+ 41: class parent at offset 0x26 is cut off by the end of the data at 0x29
+ 42: class parent at offset 0x26 is cut off by the end of the data at 0x2a
+ 43: class entry count at offset 0x2b is cut off by the end of the data at 0x2b
+ 44: entry type at offset 0x2c is cut off by the end of the data at 0x2c
+ 45: value subtype at offset 0x2d is cut off by the end of the data at 0x2d
+ 46: property name at offset 0x2e is cut off by the end of the data at 0x2e
+ 47: property name at offset 0x2e is cut off by the end of the data at 0x2f
+ 48: property name at offset 0x2e is cut off by the end of the data at 0x30
+ 49: property name at offset 0x2e is cut off by the end of the data at 0x31
+ 50: property name at offset 0x2e is cut off by the end of the data at 0x32
+ 51: string value at offset 0x33 is cut off by the end of the data at 0x33
+ 52: string value at offset 0x33 is cut off by the end of the data at 0x34
+ 53: string value at offset 0x33 is cut off by the end of the data at 0x35
+ 54: string value at offset 0x33 is cut off by the end of the data at 0x36
+ 55: string value at offset 0x33 is cut off by the end of the data at 0x37
+ 56: entry type at offset 0x38 is cut off by the end of the data at 0x38
+ 57: value subtype at offset 0x39 is cut off by the end of the data at 0x39
+ 58: property name at offset 0x3a is cut off by the end of the data at 0x3a
+ 59: property name at offset 0x3a is cut off by the end of the data at 0x3b
+ 60: property name at offset 0x3a is cut off by the end of the data at 0x3c
+ 61: property name at offset 0x3a is cut off by the end of the data at 0x3d
+ 62: property name at offset 0x3a is cut off by the end of the data at 0x3e
+ 63: property name at offset 0x3a is cut off by the end of the data at 0x3f
+ 64: float value at offset 0x40 is cut off by the end of the data at 0x40
+ 65: float value at offset 0x40 is cut off by the end of the data at 0x41
+ 66: float value at offset 0x40 is cut off by the end of the data at 0x42
+ 67: float value at offset 0x40 is cut off by the end of the data at 0x43
+ 68: entry type at offset 0x44 is cut off by the end of the data at 0x44
+ 69: value subtype at offset 0x45 is cut off by the end of the data at 0x45
+ 70: property name at offset 0x46 is cut off by the end of the data at 0x46
+ 71: property name at offset 0x46 is cut off by the end of the data at 0x47
+ 72: property name at offset 0x46 is cut off by the end of the data at 0x48
+ 73: property name at offset 0x46 is cut off by the end of the data at 0x49
+ 74: property name at offset 0x46 is cut off by the end of the data at 0x4a
+ 75: property name at offset 0x46 is cut off by the end of the data at 0x4b
+ 76: int value at offset 0x4c is cut off by the end of the data at 0x4c
+ 77: int value at offset 0x4c is cut off by the end of the data at 0x4d
+ 78: int value at offset 0x4c is cut off by the end of the data at 0x4e
+ 79: int value at offset 0x4c is cut off by the end of the data at 0x4f
+ 80: entry type at offset 0x50 is cut off by the end of the data at 0x50
+ 81: value subtype at offset 0x51 is cut off by the end of the data at 0x51
+ 82: property name at offset 0x52 is cut off by the end of the data at 0x52
+ 83: property name at offset 0x52 is cut off by the end of the data at 0x53
+ 84: property name at offset 0x52 is cut off by the end of the data at 0x54
+ 85: int64 value at offset 0x55 is cut off by the end of the data at 0x55
+ 86: int64 value at offset 0x55 is cut off by the end of the data at 0x56
+ 87: int64 value at offset 0x55 is cut off by the end of the data at 0x57
+ 88: int64 value at offset 0x55 is cut off by the end of the data at 0x58
+ 89: int64 value at offset 0x55 is cut off by the end of the data at 0x59
+ 90: int64 value at offset 0x55 is cut off by the end of the data at 0x5a
+ 91: int64 value at offset 0x55 is cut off by the end of the data at 0x5b
+ 92: int64 value at offset 0x55 is cut off by the end of the data at 0x5c
+ 93: entry type at offset 0x5d is cut off by the end of the data at 0x5d
+ 94: value subtype at offset 0x5e is cut off by the end of the data at 0x5e
+ 95: property name at offset 0x5f is cut off by the end of the data at 0x5f
+ 96: property name at offset 0x5f is cut off by the end of the data at 0x60
+ 97: property name at offset 0x5f is cut off by the end of the data at 0x61
+ 98: property name at offset 0x5f is cut off by the end of the data at 0x62
+ 99: property name at offset 0x5f is cut off by the end of the data at 0x63
+100: string value at offset 0x64 is cut off by the end of the data at 0x64
+101: string value at offset 0x64 is cut off by the end of the data at 0x65
+102: string value at offset 0x64 is cut off by the end of the data at 0x66
+103: string value at offset 0x64 is cut off by the end of the data at 0x67
+104: string value at offset 0x64 is cut off by the end of the data at 0x68
+105: string value at offset 0x64 is cut off by the end of the data at 0x69
+106: entry type at offset 0x6a is cut off by the end of the data at 0x6a
+107: array name at offset 0x6b is cut off by the end of the data at 0x6b
+108: array name at offset 0x6b is cut off by the end of the data at 0x6c
+109: array name at offset 0x6b is cut off by the end of the data at 0x6d
+110: array name at offset 0x6b is cut off by the end of the data at 0x6e
+111: array name at offset 0x6b is cut off by the end of the data at 0x6f
+112: array name at offset 0x6b is cut off by the end of the data at 0x70
+113: array name at offset 0x6b is cut off by the end of the data at 0x71
+114: array length at offset 0x72 is cut off by the end of the data at 0x72
+115: array element subtype at offset 0x73 is cut off by the end of the data at 0x73
+116: array length at offset 0x74 is cut off by the end of the data at 0x74
+117: array element subtype at offset 0x75 is cut off by the end of the data at 0x75
+118: int value at offset 0x76 is cut off by the end of the data at 0x76
+119: int value at offset 0x76 is cut off by the end of the data at 0x77
+120: int value at offset 0x76 is cut off by the end of the data at 0x78
+121: int value at offset 0x76 is cut off by the end of the data at 0x79
+122: array element subtype at offset 0x7a is cut off by the end of the data at 0x7a
+123: int64 value at offset 0x7b is cut off by the end of the data at 0x7b
+124: int64 value at offset 0x7b is cut off by the end of the data at 0x7c
+125: int64 value at offset 0x7b is cut off by the end of the data at 0x7d
+126: int64 value at offset 0x7b is cut off by the end of the data at 0x7e
+127: int64 value at offset 0x7b is cut off by the end of the data at 0x7f
+128: int64 value at offset 0x7b is cut off by the end of the data at 0x80
+129: int64 value at offset 0x7b is cut off by the end of the data at 0x81
+130: int64 value at offset 0x7b is cut off by the end of the data at 0x82
+131: array element subtype at offset 0x83 is cut off by the end of the data at 0x83
+132: string value at offset 0x84 is cut off by the end of the data at 0x84
+133: string value at offset 0x84 is cut off by the end of the data at 0x85
+134: entry type at offset 0x86 is cut off by the end of the data at 0x86
+135: array flags at offset 0x87 is cut off by the end of the data at 0x87
+136: array flags at offset 0x87 is cut off by the end of the data at 0x88
+137: array flags at offset 0x87 is cut off by the end of the data at 0x89
+138: array flags at offset 0x87 is cut off by the end of the data at 0x8a
+139: array name at offset 0x8b is cut off by the end of the data at 0x8b
+140: array name at offset 0x8b is cut off by the end of the data at 0x8c
+141: array name at offset 0x8b is cut off by the end of the data at 0x8d
+142: array name at offset 0x8b is cut off by the end of the data at 0x8e
+143: array name at offset 0x8b is cut off by the end of the data at 0x8f
+144: array name at offset 0x8b is cut off by the end of the data at 0x90
+145: array length at offset 0x91 is cut off by the end of the data at 0x91
+146: array element subtype at offset 0x92 is cut off by the end of the data at 0x92
+147: string value at offset 0x93 is cut off by the end of the data at 0x93
+148: string value at offset 0x93 is cut off by the end of the data at 0x94
+149: string value at offset 0x93 is cut off by the end of the data at 0x95
+150: string value at offset 0x93 is cut off by the end of the data at 0x96
+151: string value at offset 0x93 is cut off by the end of the data at 0x97
+152: entry type at offset 0x98 is cut off by the end of the data at 0x98
+153: class name at offset 0x99 is cut off by the end of the data at 0x99
+154: class name at offset 0x99 is cut off by the end of the data at 0x9a
+155: class name at offset 0x99 is cut off by the end of the data at 0x9b
+156: class name at offset 0x99 is cut off by the end of the data at 0x9c
+157: enum count at offset 0xa1 is cut off by the end of the data at 0x9d
+158: enum count at offset 0xa1 is cut off by the end of the data at 0x9e
+159: enum count at offset 0xa1 is cut off by the end of the data at 0x9f
+160: enum count at offset 0xa1 is cut off by the end of the data at 0xa0
+161: enum count at offset 0xa1 is cut off by the end of the data at 0xa1
+162: enum count at offset 0xa1 is cut off by the end of the data at 0xa2
+163: enum count at offset 0xa1 is cut off by the end of the data at 0xa3
+164: enum count at offset 0xa1 is cut off by the end of the data at 0xa4
+165: enum name at offset 0xa5 is cut off by the end of the data at 0xa5
+166: enum name at offset 0xa5 is cut off by the end of the data at 0xa6
+167: enum name at offset 0xa5 is cut off by the end of the data at 0xa7
+168: enum name at offset 0xa5 is cut off by the end of the data at 0xa8
+169: enum name at offset 0xa5 is cut off by the end of the data at 0xa9
+170: enum name at offset 0xa5 is cut off by the end of the data at 0xaa
+171: enum name at offset 0xa5 is cut off by the end of the data at 0xab
+172: enum name at offset 0xa5 is cut off by the end of the data at 0xac
+173: enum name at offset 0xa5 is cut off by the end of the data at 0xad
+174: enum name at offset 0xa5 is cut off by the end of the data at 0xae
+175: enum name at offset 0xa5 is cut off by the end of the data at 0xaf
+176: enum name at offset 0xa5 is cut off by the end of the data at 0xb0
+177: enum name at offset 0xa5 is cut off by the end of the data at 0xb1
+178: enum name at offset 0xa5 is cut off by the end of the data at 0xb2
+179: enum name at offset 0xa5 is cut off by the end of the data at 0xb3
+180: enum value at offset 0xb4 is cut off by the end of the data at 0xb4
+181: enum value at offset 0xb4 is cut off by the end of the data at 0xb5
+182: enum value at offset 0xb4 is cut off by the end of the data at 0xb6
+183: enum value at offset 0xb4 is cut off by the end of the data at 0xb7
+184: enum name at offset 0xb8 is cut off by the end of the data at 0xb8
+185: enum name at offset 0xb8 is cut off by the end of the data at 0xb9
+186: enum name at offset 0xb8 is cut off by the end of the data at 0xba
+187: enum name at offset 0xb8 is cut off by the end of the data at 0xbb
+188: enum name at offset 0xb8 is cut off by the end of the data at 0xbc
+189: enum name at offset 0xb8 is cut off by the end of the data at 0xbd
+190: enum name at offset 0xb8 is cut off by the end of the data at 0xbe
+191: enum name at offset 0xb8 is cut off by the end of the data at 0xbf
+192: enum name at offset 0xb8 is cut off by the end of the data at 0xc0
+193: enum name at offset 0xb8 is cut off by the end of the data at 0xc1
+194: enum name at offset 0xb8 is cut off by the end of the data at 0xc2
+195: enum name at offset 0xb8 is cut off by the end of the data at 0xc3
+196: enum name at offset 0xb8 is cut off by the end of the data at 0xc4
+197: enum value at offset 0xc5 is cut off by the end of the data at 0xc5
+198: enum value at offset 0xc5 is cut off by the end of the data at 0xc6
+199: enum value at offset 0xc5 is cut off by the end of the data at 0xc7
+200: enum value at offset 0xc5 is cut off by the end of the data at 0xc8
+201: ok, 2 enums

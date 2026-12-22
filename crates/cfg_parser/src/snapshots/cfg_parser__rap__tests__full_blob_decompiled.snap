@@ -1,0 +1,16 @@
+---
+source: crates/cfg_parser/src/rap.rs
+expression: decompile(&binary.file)
+---
+class CfgThing : Base
+{
+	name = "text";
+	scale = 1.5;
+	scope = 2;
+	id = 1099511627776;
+	expr = "a + b";
+	points[] = {{1, 2}, "x"};
+	slots[] += {"Back"};
+	delete Old;
+};
+class Base;

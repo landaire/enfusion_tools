@@ -1,0 +1,56 @@
+---
+source: crates/dayz_pbo/src/parser.rs
+expression: pbo
+---
+PboFile {
+    extensions: {
+        "prefix": "MyMod",
+        "product": "test",
+    },
+    extensions_encoding: Utf8,
+    entries: [
+        HeaderEntry {
+            filename: "hello.txt",
+            filename_encoding: Utf8,
+            packing_method: Uncompressed,
+            original_size: 0,
+            reserved: 0,
+            timestamp: 1000,
+            data_size: 5,
+        },
+        HeaderEntry {
+            filename: "dir\\sub.bin",
+            filename_encoding: Utf8,
+            packing_method: Uncompressed,
+            original_size: 0,
+            reserved: 0,
+            timestamp: 2000,
+            data_size: 3,
+        },
+    ],
+    data_range: 131..139,
+    checksum: Some(
+        [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+        ],
+    ),
+}
